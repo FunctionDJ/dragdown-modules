@@ -27,7 +27,7 @@ local subpageOrder = {
     -- Meta Pages
     "Combos", "Techniques", "Strategy", "Matchups", "Setplay", "Resources", 
     -- Data Pages
-    "Data", "Patch Notes"
+    "Patch Notes"
 }
 
 local baseTitle = ""

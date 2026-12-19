@@ -11,23 +11,29 @@ import { updateModule } from "../framework/utils.js";
 const moduleFilesOnDiskWithModifiedNaming = await fs.readdir("./modules");
 // const modulePagesOnDragdown = await mw.prefixSearch("Module:");
 
-const moduleFilesOnDiskWithOriginalNaming = moduleFilesOnDiskWithModifiedNaming
-  .map((file) => {
-    const ext = path.extname(file);
+// const moduleFilesOnDiskWithOriginalNaming = moduleFilesOnDiskWithModifiedNaming
+//   .map((file) => {
+//     const ext = path.extname(file);
 
-    if (ext === ".lua" || ext === ".wikitext") {
-      return path.parse(file).name;
-    }
+//     if (ext === ".lua" || ext === ".wikitext") {
+//       return path.parse(file).name;
+//     }
 
-    return file;
-  })
-  .map((file) => `Module:${file.replaceAll("__", "/")}`);
+//     return file;
+//   })
+//   .map((file) => `Module:${file.replaceAll("__", "/")}`);
 
 const queue = new PQueue({ concurrency: 5 });
 
 for (let i = 0; i < moduleFilesOnDiskWithModifiedNaming.length; i++) {
+	const fileName = moduleFilesOnDiskWithModifiedNaming[i];
+
+	if (fileName === "libraryUtil.lua" || fileName === "pplus createMode.lua") {
+		continue;
+	}
+
   queue.add(async () => {
-    const page = moduleFilesOnDiskWithOriginalNaming[i];
+    const page = moduleFilesOnDiskWithModifiedNaming[i];
     await updateModule(page)
   });
 }

@@ -31,7 +31,7 @@ export const updateModule = async (localFilePath) => {
   const { content: currentContentOnDragdown } = await mw.read(page);
 
   const currentUnpreprocessedContentOnDisk = await fs.readFile(
-    localFilePath,
+    "modules/" + localFilePath,
     "utf-8"
   );
 
@@ -42,12 +42,12 @@ export const updateModule = async (localFilePath) => {
   if (
     currentContentOnDragdown.trim() !== currentPreprocessedContentOnDisk.trim()
   ) {
-    console.log("Updating", page);
+    console.log("Updating", `https://dragdown.wiki/wiki/${page.replaceAll(" ", "_")}?action=history`);
 
-    await mw.edit(page, () => ({
-      text: currentPreprocessedContentOnDisk,
-      bot: true,
-      summary: "Auto-update from GitHub",
-    }));
+    // await mw.edit(page, () => ({
+    //   text: currentPreprocessedContentOnDisk,
+    //   bot: true,
+    //   summary: "Auto-update from GitHub",
+    // }));
   }
 };

@@ -15,6 +15,7 @@ local roa2_character_style = {
 	["Maypul"] = {offset = 37, color = "#5BC040"},
 	["Olympia"] = {offset = 25, color = "#5BC040"},
 	["Galvan"] = {offset = 38, color = "#5BC040"},
+	["La Reina"] = {offset = 50, color = "#5BC040"},
 	-- Water Element
 	["Orcane"] = {offset = 25, color = "#0098CA"},
 	["Etalus"] = {offset = 20, color = "#0098CA"},
